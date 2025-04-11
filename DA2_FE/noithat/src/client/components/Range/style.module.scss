@@ -1,0 +1,106 @@
+.wrapper {
+    position: relative;
+    width: 95vmin;
+    background-color: #ffffff;
+    padding: 50px 40px 20px 40px;
+    border-radius: 10px;
+}
+
+.input {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    width: 100%;
+    outline: none;
+    position: absolute;
+    // margin: auto;
+    top: 75px;
+    // bottom: 0;
+    right: 0;
+    left: 0;
+
+    background-color: transparent;
+    pointer-events: none;
+}
+.slider-track {
+    width: 100%;
+    height: 2px;
+    background-color: red;
+    position: absolute;
+    margin: auto;
+
+    right: 0;
+    left: 0;
+    top: 70px;
+
+    border-radius: 5px;
+}
+.input::-webkit-slider-runnable-track {
+    -webkit-appearance: none;
+    height: 2px;
+}
+.input::-moz-range-track {
+    -moz-appearance: none;
+    height: 2px;
+}
+.input::-ms-track {
+    appearance: none;
+    height: 2px;
+}
+.input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 0.7em;
+    width: 0.7em;
+    background-color: #3264fe;
+    cursor: pointer;
+    margin-top: -9px;
+    pointer-events: auto;
+    border-radius: 50%;
+}
+.input::-moz-range-thumb {
+    -webkit-appearance: none;
+    height: 0.7em;
+    width: 0.7em;
+    cursor: pointer;
+    border-radius: 50%;
+    background-color: #3264fe;
+    pointer-events: auto;
+}
+.input::-ms-thumb {
+    appearance: none;
+    height: 0.7em;
+    width: 0.7em;
+    cursor: pointer;
+    border-radius: 50%;
+    background-color: #3264fe;
+    pointer-events: auto;
+}
+.input:active::-webkit-slider-thumb {
+    background-color: #ffffff;
+    border: 3px solid #3264fe;
+}
+.values {
+    background-color: #3264fe;
+    width: max-content;
+    position: relative;
+    margin: auto;
+    border-radius: 5px;
+    text-align: center;
+    font-weight: 360;
+    font-size: 14px;
+    color: #ffffff;
+    padding: 6px 10px !important;
+}
+.values:before {
+    content: '';
+    position: absolute;
+    height: 0;
+    width: 0;
+    border-top: 10px solid #3264fe;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    margin: auto;
+    bottom: -10px;
+    left: 0;
+    right: 0;
+}

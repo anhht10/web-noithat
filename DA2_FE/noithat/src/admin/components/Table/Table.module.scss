@@ -1,0 +1,390 @@
+table {
+    @apply w-full;
+
+    thead tr {
+        @apply bg-gray-100;
+    }
+    tbody tr {
+        @apply border-b border-b-gray-200;
+    }
+
+    td,
+    th {
+        @apply whitespace-nowrap text-left align-middle text-sm;
+    }
+
+    td {
+        @apply px-1 py-[7px];
+    }
+
+    th {
+        @apply px-1 py-3 font-medium;
+    }
+}
+
+@media screen and (min-width: 1024px) {
+    .table-dashboard {
+        thead {
+            @apply sticky top-0 z-[5];
+        }
+        tr {
+            display: grid;
+            grid-template-columns: 10% 36% 17% 17% 20%;
+        }
+
+        th,
+        td {
+            display: grid;
+            align-items: center;
+        }
+    }
+
+    .table-order_of_user {
+        thead {
+            @apply sticky top-0 z-[5];
+        }
+        tr {
+            display: grid;
+            grid-template-columns: 8% 20% 23% 23% 26%;
+        }
+
+        th,
+        td {
+            display: grid;
+            align-items: center;
+        }
+    }
+
+    .table-users {
+        thead {
+            @apply sticky top-0 z-[5];
+        }
+        tr {
+            display: grid;
+            grid-template-columns: 30% 20% 20% 15% 15%;
+        }
+
+        th,
+        td {
+            display: grid;
+            align-items: center;
+        }
+    }
+
+    .table-products {
+        thead {
+            @apply sticky top-0 z-[5];
+        }
+        tr {
+            display: grid;
+            grid-template-columns: 30% 15% 10% 10% 35%;
+        }
+
+        th,
+        td {
+            display: grid;
+            align-items: center;
+        }
+    }
+
+    .table-products-order {
+        thead {
+            @apply sticky top-0 z-[5];
+        }
+        tr {
+            display: grid;
+            grid-template-columns: 25% 9% 9% 28% 22% 5%;
+        }
+
+        th,
+        td {
+            display: grid;
+            align-items: center;
+        }
+    }
+
+    .table-products.order1 {
+        thead {
+            @apply sticky top-0 z-[5];
+        }
+        tr {
+            display: grid;
+            grid-template-columns: 42% 22% 13% 23%;
+        }
+
+        th,
+        td {
+            display: grid;
+            align-items: center;
+        }
+    }
+
+    .table-products.order2 {
+        thead {
+            @apply sticky top-0 z-[5];
+        }
+        tr {
+            display: grid;
+            grid-template-columns: 47% 15% 11% 10% 17%;
+        }
+
+        th,
+        td {
+            display: grid;
+            align-items: center;
+        }
+    }
+
+    .table-products.create-order-1 {
+        thead {
+            @apply sticky top-0 z-[5];
+        }
+        tr {
+            display: grid;
+            grid-template-columns: 48% 16% 12% 12% auto;
+        }
+
+        th,
+        td {
+            display: grid;
+            align-items: center;
+        }
+    }
+
+    .table-products.create-order-2 {
+        thead {
+            @apply sticky top-0 z-[5];
+        }
+        tr {
+            display: grid;
+            grid-template-columns: 48% 14% 12% 16% auto;
+        }
+
+        th,
+        td {
+            display: grid;
+            align-items: center;
+        }
+    }
+
+    .table-categories {
+        thead {
+            @apply sticky top-0 z-[5];
+        }
+        tr {
+            display: grid;
+            grid-template-columns: 30% 15% 15% 40%;
+        }
+
+        th,
+        td {
+            display: grid;
+            align-items: center;
+        }
+    }
+
+    .table-rooms {
+        thead {
+            @apply sticky top-0 z-[5];
+        }
+        tr {
+            display: grid;
+            grid-template-columns: 40% 8% 8% auto;
+        }
+
+        th,
+        td {
+            display: grid;
+            align-items: center;
+        }
+    }
+
+    .table-products-in-category {
+        thead {
+            @apply sticky top-0 z-[5];
+        }
+        tr {
+            display: grid;
+            grid-template-columns: 40% 13% 10% 10% 25%;
+        }
+        th,
+        td {
+            display: grid;
+            align-items: center;
+        }
+    }
+
+    .table-post {
+        thead {
+            @apply sticky top-0 z-[5];
+        }
+        tr {
+            display: grid;
+            grid-template-columns: 44% 21% 7% 10% 10%;
+        }
+        th,
+        td {
+            display: grid;
+            align-items: center;
+        }
+    }
+
+    .my-table-post {
+        thead {
+            @apply sticky top-0 z-[5];
+        }
+        tr {
+            display: grid;
+            grid-template-columns: 48% 10% 7% 15% 10%;
+        }
+        th,
+        td {
+            display: grid;
+            align-items: center;
+        }
+    }
+
+    .table-products-cart {
+        thead {
+            @apply sticky top-0 z-[5];
+        }
+        tr {
+            display: grid;
+            grid-template-columns: 50% 19% 8% 8% 13%;
+        }
+
+        th,
+        td {
+            display: grid;
+            align-items: center;
+        }
+    }
+
+    .table-products-order-me {
+        thead {
+            @apply sticky top-0 z-[5];
+        }
+        tr {
+            display: grid;
+            grid-template-columns: 8% 16% 14% 26% 14% auto;
+        }
+
+        th,
+        td {
+            display: grid;
+            align-items: center;
+        }
+    }
+
+    .table-products-room-modal {
+        thead {
+            @apply sticky top-0 z-[5];
+        }
+        tr {
+            display: grid;
+            grid-template-columns: auto 18% 14%;
+        }
+
+        th,
+        td {
+            display: grid;
+            align-items: center;
+        }
+    }
+}
+
+@media screen and (max-width: 1023.98px) {
+    .table-dashboard {
+        thead {
+            @apply sticky top-0 z-[5];
+        }
+        td:first-child,
+        th:first-child {
+            max-width: 75px;
+            min-width: 75px;
+        }
+        td:nth-child(2),
+        th:nth-child(2) {
+            min-width: 180px;
+        }
+
+        th,
+        td {
+            @apply border-b border-b-gray-200;
+        }
+    }
+
+    .table-users {
+        thead {
+            @apply sticky top-0 z-[1];
+        }
+
+        @apply border-separate border-spacing-0;
+
+        td:first-child,
+        th:first-child {
+            @apply sticky left-0 top-0 border-r border-r-gray-200;
+            min-width: 240px;
+        }
+
+        td:first-child {
+            @apply bg-white;
+        }
+
+        th:first-child {
+            @apply bg-[#F3F4F6];
+        }
+
+        th,
+        td {
+            @apply border-b border-b-gray-200;
+        }
+    }
+
+    .table-products-in-category {
+        thead {
+            @apply sticky top-0 z-[5];
+        }
+        td:first-child,
+        th:first-child {
+            max-width: 250px;
+            min-width: 250px;
+        }
+        td:nth-child(2),
+        th:nth-child(2) {
+            min-width: 75px;
+        }
+
+        th,
+        td {
+            @apply border-b border-b-gray-200;
+        }
+    }
+
+    // .table-products-cart {
+    //     thead {
+    //         @apply sticky top-0 z-[1];
+    //     }
+
+    //     @apply border-separate border-spacing-0;
+
+    //     td:first-child,
+    //     th:first-child {
+    //         @apply sticky left-0 top-0 border-r border-r-gray-200;
+    //         min-width: 240px;
+    //     }
+
+    //     td:first-child {
+    //         @apply bg-white;
+    //     }
+
+    //     th:first-child {
+    //         @apply bg-[#F3F4F6];
+    //     }
+
+    //     th,
+    //     td {
+    //         @apply border-b border-b-gray-200;
+    //     }
+    // }
+}

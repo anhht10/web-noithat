@@ -1,0 +1,11 @@
+.input {
+    @apply h-[100px] w-[100px] cursor-pointer appearance-none border-none bg-transparent;
+
+    &::-webkit-color-swatch {
+        @apply rounded-[15px] border-2;
+    }
+
+    &::-moz-color-swatch {
+        @apply rounded-[15px] border-2;
+    }
+}

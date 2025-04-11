@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* @layer utilities {
+
+} */
+
+// Tippy
+.tippy-box[data-theme~='error'] {
+    @apply bg-[#ff8983] bg-opacity-[0.25] text-xs font-normal text-white;
+}
+
+.tippy-box[data-theme~='error'][data-placement^='top'] > .tippy-arrow::before {
+    border-top-color: #ff8983;
+    opacity: 0.25;
+    bottom: -8px;
+}
+.tippy-box[data-theme~='error'][data-placement^='bottom'] > .tippy-arrow::before {
+    border-bottom-color: #ff8983;
+    opacity: 0.25;
+    top: -8px;
+}
+.tippy-box[data-theme~='error'][data-placement^='left'] > .tippy-arrow::before {
+    border-left-color: #ff8983;
+    opacity: 0.1;
+}
+.tippy-box[data-theme~='error'][data-placement^='right'] > .tippy-arrow::before {
+    border-right-color: #ff8983;
+    opacity: 0.1;
+}
+
+//
+
+* {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Josefin Sans', sans-serif;
+    @apply font-my-font leading-[1];
+}
+
+// .ck-content > blockquote,
+// .ck-content > dl,
+// .ck-content > dd,
+// .ck-content > h1,
+// .ck-content > h2,
+// .ck-content > h3,
+// .ck-content > h4,
+// .ck-content > h5,
+// .ck-content > h6,
+// .ck-content > hr,
+// .ck-content > figure,
+// .ck-content > p,
+// .ck-content > pre {
+//     margin: revert;
+// }
+
+// .ck-content > ol,
+// .ck-content > ul {
+//     list-style: revert;
+//     margin: revert;
+//     padding: revert;
+// }
+
+// .ck-content > table {
+//     border-collapse: revert;
+// }
+
+// .ck-content > h1,
+// .ck-content > h2,
+// .ck-content > h3,
+// .ck-content > h4,
+// .ck-content > h5,
+// .ck-content > h6 {
+//     font-size: revert;
+//     font-weight: revert;
+// }
+
+.ck-content * {
+    all: revert;
+}

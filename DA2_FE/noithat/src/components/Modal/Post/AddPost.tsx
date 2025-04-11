@@ -1,0 +1,297 @@
+import { useQueryClient } from '@tanstack/react-query';
+import { useState } from 'react';
+import PostService from '~/client/services/PostService';
+import Button from '~/components/Button/Button';
+import PostCardTop from '~/components/Card/Post/CardPostTop';
+import Image from '~/components/Image';
+import Input from '~/components/Input/Input';
+import MyCkeditor from '~/components/Input/MyCkeditor';
+import Message from '~/components/Message/Message';
+import useMutationHook from '~/hooks/useMutationHook';
+import { useAppSelector } from '~/redux/hooks';
+import { RootState } from '~/redux/store';
+import Clound from '~/services/Clound';
+import { formatDate } from '~/utils/function';
+
+function AddPost() {
+    const user = useAppSelector((state: RootState) => state.user);
+
+    const [category, setCategory] = useState('');
+    const [title, setTitle] = useState('');
+    const [content, setContent] = useState('');
+    const [heading, setHeading] = useState('');
+    const [imageContent, setImageContent] = useState('');
+
+    const [errTitle, setErrTitle] = useState('');
+
+    const [paragraph, setParagraph] = useState('');
+
+    const [image, setImage] = useState<{ preView?: string; url?: any; id?: string }>({
+        preView: '',
+        url: null,
+        id: '',
+    });
+
+    const [show, setShow] = useState(false);
+    const [message, setMessage] = useState<{ text?: string; type?: 'Success' | 'Error' | 'Warring' }>({});
+
+    const queryClient = useQueryClient();
+    const mutation = useMutationHook(async (data: any) => PostService.createPost(data.id, data.data), {
+        onSuccess: async (data: any) => {
+            if (data.success) {
+                await queryClient.invalidateQueries({ queryKey: ['own-get-posts'] });
+
+                setMessage({ type: 'Success', text: 'Create successfully' });
+            } else {
+                setMessage({ type: 'Error', text: 'Create faild' });
+            }
+            handleShowMessage();
+        },
+    });
+
+    const handleShowMessage = (time = 1000) => {
+        setShow(true);
+
+        setTimeout(() => {
+            setShow(false);
+            setMessage({ text: '' });
+        }, time);
+    };
+
+    const extractCkeditor = (data: string) => {
+        const doc = new DOMParser().parseFromString(data, 'text/html');
+
+        const heading = doc.querySelector('h1, h2, h3, h4, h5, h6');
+        const frtParagraph = doc.querySelector('p');
+        const thumb = doc.querySelector('img');
+
+        const h = heading ? heading.textContent?.trim() : null;
+        const p = frtParagraph ? frtParagraph.textContent?.trim() : null;
+        const i = thumb ? thumb?.src : null;
+
+        if (title.trim().length <= 0) {
+            setHeading(h!);
+        }
+
+        if (!!!image?.preView && !!i) {
+            setImageContent(i!);
+        }
+
+        setParagraph(p!);
+    };
+
+    const handleCreate = async () => {
+        if ((!!title.trim() || !!heading.trim()) && !!content.trim() && !!user.id) {
+            const t = !!title ? title : heading;
+            console.log(t, content);
+            const config_status = ['pending', 'approved', 'refused'];
+
+            const d: {
+                title: string;
+                content: string;
+                thumbnail?: string;
+                category?: string;
+                status?: 'pending' | 'approved' | 'refused';
+            } = {
+                title: t,
+                content,
+                status: 'pending',
+            };
+
+            let imageUpload = '';
+
+            if (image.url) {
+                const formData = new FormData();
+                formData.append('upload_preset', 'da2-web');
+                formData.append('file', image.url);
+                imageUpload = (await Clound.uploadImage(formData)).public_id;
+                setImage((pre) => {
+                    return { ...pre, url: null };
+                });
+            } else if (imageContent) {
+                imageUpload = imageContent;
+            }
+
+            if (!!imageUpload) {
+                d.thumbnail = imageUpload;
+            }
+
+            if (!!category) {
+                d.category = category;
+            }
+
+            if (!!user.id) {
+                mutation.mutate({ id: user.id, data: d });
+            }
+
+            // if()
+        } else {
+            if (!title.trim() && !heading.trim()) {
+                setErrTitle('Không có tiêu đề');
+            }
+            setMessage({ type: 'Warring', text: 'Tạo không thành công' });
+            handleShowMessage();
+        }
+    };
+
+    return (
+        <div className="relative mx-[25px] flex h-[650px] w-[1000px] flex-col overflow-hidden">
+            <Message isShow={show} location="right" data={message} />
+            <div className="mt-[20px] flex flex-1 rounded-[6px]">
+                <div className="relative flex-1 rounded-[6px] bg-white">
+                    <div className="absolute bottom-6 left-7 right-4 top-6 scroll-2">
+                        <div className="flex w-full pl-1 pr-3">
+                            <div className="w-full">
+                                <Input
+                                    error={errTitle}
+                                    tabIndex={1}
+                                    value={title}
+                                    onChange={(e) => {
+                                        if (!!e.target.value.trim()) {
+                                            setTitle(e.target.value);
+                                            setErrTitle('');
+                                        } else {
+                                            setTitle('');
+                                            const doc = new DOMParser().parseFromString(content, 'text/html');
+
+                                            const heading = doc.querySelector('h1, h2, h3, h4, h5, h6');
+
+                                            const h = heading ? heading.textContent?.trim() : null;
+                                            if (!!h) {
+                                                setHeading(h);
+                                                setErrTitle('');
+                                            }
+                                        }
+                                    }}
+                                    className={{
+                                        label: 'font-[350]',
+                                        input: 'mt-[4px] p-[13px_13px_13px_20px] font-light text-black !outline !outline-1 !-outline-offset-1 outline-[#9bbdf6]',
+                                    }}
+                                    label="Title"
+                                    placeholder="Title"
+                                />
+                            </div>
+                            <div className="ml-4 w-full">
+                                <Input
+                                    tabIndex={1}
+                                    value={category}
+                                    onChange={(e) => {
+                                        setCategory(e.target.value);
+                                    }}
+                                    className={{
+                                        label: 'font-[350]',
+                                        input: 'mt-[4px] p-[13px_13px_13px_20px] font-light text-black !outline !outline-1 !-outline-offset-1 outline-[#9bbdf6]',
+                                    }}
+                                    label="Category"
+                                    placeholder="Category"
+                                />
+                            </div>
+                        </div>
+                        <div className="mt-[15px] pl-1 pr-3">
+                            <h3 className="my-[8px] mt-[25px] text-xl">Thumbnail</h3>
+                            <div className="flex">
+                                <div className="group relative flex aspect-[308/248] w-[200px] min-w-[150px] overflow-hidden rounded-[6px] border border-dashed border-[#2876FC] hover:bg-black hover:bg-opacity-25">
+                                    <label className="flex w-full flex-col items-center justify-center group-hover:text-white">
+                                        {!!image.preView ? (
+                                            <div className="group relative h-full w-full">
+                                                <Image className="" src={image.preView} />
+                                                <div className="absolute bottom-0 left-0 right-0 top-0 hidden items-center justify-center group-hover:flex group-hover:bg-black group-hover:bg-opacity-45 group-hover:backdrop-blur-[1px]">
+                                                    <p>Change</p>
+                                                </div>
+                                            </div>
+                                        ) : (
+                                            <>
+                                                <p className="">Image</p>
+                                                <p className="mt-2 text-[12.25px]">Tải ảnh lên</p>
+                                            </>
+                                        )}
+                                        <input
+                                            type="file"
+                                            hidden
+                                            onChange={(e) => {
+                                                if (e.target.files?.[0]) {
+                                                    const file = e.target.files[0];
+                                                    setImage({
+                                                        preView: URL.createObjectURL(file),
+                                                        url: file,
+                                                        id: '',
+                                                    });
+                                                }
+                                            }}
+                                        />
+                                    </label>
+                                    <button
+                                        onClick={() => {
+                                            setImage({ preView: '', url: null, id: '' });
+                                        }}
+                                        className="absolute right-0 top-0 rounded-[6px] px-2 py-1 hover:bg-red-200"
+                                    >
+                                        x
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="mt-[15px] w-full pb-1 pl-1 pr-3">
+                            <h1 className="text-lg font-[350] text-black">Description</h1>
+                            <div className="mt-1 w-full">
+                                <MyCkeditor
+                                    openImage
+                                    height="490px"
+                                    data={content}
+                                    onChange={(data) => {
+                                        setContent(data);
+                                        extractCkeditor(data);
+                                    }}
+                                />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div className="ml-[16.5px] flex flex-col rounded-[6px] bg-white p-6">
+                    <p className="mb-[4px] text-xl font-medium">Preview</p>
+                    {/* <ProductCard
+                        data={{
+                            id: 1,
+                            title: 'name',
+                            price: "!!price ? price : ''",
+                            discount: 'discount',
+                            sold: '100đ',
+                            // rating: "d_product?.data?.rating",
+                            // colors: d_color?.data.filter((color: any) => selectedColors.includes(color.id)),
+                            // image: image?.preView!,
+                        }}
+                        className="w-[235px]"
+                    /> */}
+                    <PostCardTop
+                        setP={false}
+                        data={{
+                            title: !!title ? title : heading,
+                            author: {
+                                id: user?.id!,
+                                name: user?.name,
+                            },
+                            paragraph: paragraph,
+                            views: 0,
+                            date: formatDate(new Date().toLocaleDateString()),
+                            image: !!image?.preView ? image?.preView : imageContent,
+                        }}
+                        className="w-[308px]"
+                    />
+                    <div className="flex flex-1">
+                        <Button
+                            onClick={() => {
+                                handleCreate();
+                            }}
+                            primary
+                            className="mx-auto mt-auto h-10 w-28 rounded-[0] bg-[#6D9BFF] text-[16px] hover:bg-[#5087ff]"
+                        >
+                            Create
+                        </Button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+}
+
+export default AddPost;
